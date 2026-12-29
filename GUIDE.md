@@ -2,11 +2,11 @@
 
 **1. Have we achieved a grand unification of mathematics?** No. Even if both `gln` and Jihao Liu’s function-field announcement check out, they would settle major parts of arithmetic Langlands while leaving other parts open. The program itself connects number theory, representation theory and geometry. It has no criterion for unifying all of mathematics.
 
-**2. What is missing?** [The central claims of `gln`](#scope-of-the-langlands-claims) concern GLₙ over number fields. [Liu’s proposed transfer theorem](#if-both-results-check-out) reaches many more groups over function fields. Neither supplies general transfers between reductive groups over the rational numbers. Even where a transfer exists, identifying every representation that occurs and how often it occurs is a separate problem.
+**2. What is missing?** [The central claims of `gln`](#scope-of-the-langlands-claims) concern GLₙ over number fields. [Liu’s proposed reciprocity and transfer theorems](#if-both-results-check-out) reach many more groups over function fields. Neither supplies general transfers between reductive groups over the rational numbers. Even where a transfer exists, identifying every representation that occurs and how often it occurs is a separate problem.
 
 **3. What has `gln` contributed?** It has supplied a large, independently rechecked body of formal mathematics. The public comparison log identifies proofs for all 29 headline statements, including a direct reference to Mathlib’s ordinary Riemann hypothesis. The most ambitious claim is a two-way arithmetic correspondence for GLₙ over all number fields, together with broad functoriality. [The evidence](#what-has-been-verified) is strongest where the conclusion uses a standard definition directly. [The mathematical contributions](#what-the-repository-contributes) include results and definitions other researchers can already study and reuse.
 
-This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as of December 29, 2026. The entire guide, including the scope assessment and theorem index, is below. A [nine-page PDF companion](Understanding-gln.pdf) is available for offline reading.
+This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as of December 29, 2026. The entire guide, including the scope assessment and theorem index, is below. A [ten-page PDF companion](Understanding-gln.pdf) is available for offline reading.
 
 ## Starting sources
 
@@ -14,13 +14,14 @@ This independent guide examines [revision `9924a35`](https://github.com/constant
 2. **[K-Theory’s *All of Langlands (my area) falls in one day?!*](https://www.youtube.com/watch?v=_YBJSYuv_NQ)** discusses local and global Langlands, illustrates reciprocity and asks how to check the definitions in Lean. A [timestamped transcript](https://youtubetotranscript.com/transcript?v=_YBJSYuv_NQ) is available.
 3. **[The anonymous Lean repository, constantterm/gln](https://github.com/constantterm/gln)** supplies the formal definitions, theorem statements, proposed proofs and verification configuration.
 4. **[@singularity_bly’s X post about prime gaps](https://x.com/singularity_bly/status/2124291463101981164)** concerns a separate result. Its linked paper illustrates why the hypotheses in a Lean theorem matter.
-5. **[Jihao Liu’s December 28 announcement](https://x.com/JihaoLiu1/status/2137474081494581634)** links to [*Global Langlands functoriality over function fields*](https://jihaoliu.org/abs/2612.0205/), the likely second result in K-Theory’s video.
+5. **[Jihao Liu’s December 28 announcement](https://x.com/JihaoLiu1/status/2137474081494581634)** introduced the function-field manuscript. The comparison uses his [December 29 revision, *Global Langlands reciprocity and functoriality over function fields*](https://jihaoliu.org/abs/2612.0205v2/).
 
 ## Reading guide
 
 - [What does GLₙ unify?](#the-main-idea)
 - [What would `gln` alone settle?](#scope-of-the-langlands-claims)
 - [What would Liu’s announcement add if both results check out?](#if-both-results-check-out)
+- [What did independent readers check, and what did Liu flag?](#independent-assessments-and-open-checks)
 - [A worked example you can check by hand](#one-curve-two-ways-to-count)
 - [How reciprocity and the grand Riemann hypothesis fit together](#why-the-two-conjectures-fit)
 - [Tour of the Lean repository](#how-to-read-the-repository)
@@ -93,9 +94,13 @@ The grand Riemann hypothesis would be a further analytic achievement. It control
 
 ## If both results check out
 
-**The two results would settle much of global arithmetic Langlands for GLₙ and a major part of functoriality for other groups over function fields.** The function-field GLₙ correspondence was already known in its classical formulation. Liu’s proposed advance is the reach of the transfers. There is no meaningful percentage for that combination of results.
+**Are Jihao Liu and `constantterm` both claiming to solve Langlands?** Both claim major Langlands conjectures. Neither claims the entire program. The anonymous author `constantterm` [specifies GLₙ over number fields](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/README.md). Liu claims global reciprocity for quasi-split groups and the resulting functoriality over **function fields**. [Liu himself distinguishes the two projects](https://x.com/JihaoLiu1/status/2137840431631409446) and speaks of full Langlands as a future prospect.
 
-The best match for the manuscript [K-Theory shows at 2:55](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=175s) is Jihao Liu’s [*Global Langlands functoriality over function fields*](https://jihaoliu.org/abs/2612.0205/). The [December 28 announcement](https://x.com/JihaoLiu1/status/2137474081494581634) came a day before the video. The speaker describes roughly 2,500 pages and separate arguments for exceptional groups. The [community project](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/README.md) identifies a 2,596-page first version and traces those cases.
+**Which manuscript?** The best match for what [K-Theory shows at 2:55](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=175s) is [Liu’s original 2,596-page version](https://web.archive.org/web/20261229024504id_/https://jihaoliu.org/pdf/2612.0205.pdf). On December 29 Liu [announced a 396-page rewrite](https://x.com/JihaoLiu1/status/2137839473425785177) with a common argument for exceptional groups across characteristics. The new title and Theorem 1.3 make the reciprocity claim explicit. The comparison below follows **version 2**.
+
+[Version history](https://jihaoliu.org/abs/2612.0205v2/) · [Version 2 PDF](https://jihaoliu.org/pdf/2612.0205v2.pdf) · [Alternate full-text reader](https://r.jina.ai/https://jihaoliu.org/pdf/2612.0205v2.pdf)
+
+This review used the archived original PDF and the alternate reader’s full text of version 2. For mathematical notation, consult the PDF. The text extraction sometimes loses subscripts and symbols.
 
 ### What changes over each field?
 
@@ -104,27 +109,65 @@ A **number field** is the rational numbers ℚ or a finite extension. A **global
 | Setting | GLₙ in all ranks | Beyond GLₙ |
 |---|---|---|
 | Number fields, including ℚ | `gln` would give two-way reciprocity for the geometric and algebraic objects described [above](#scope-of-the-langlands-claims), plus transfers across ranks. | `gln` gives some constraints on split groups. General transfers between reductive groups over number fields would still need further work. |
-| Global function fields, including 𝔽₅(t) | Drinfeld proved the classical correspondence for GL₂ and Laurent Lafforgue for arbitrary rank, matching irreducible Galois representations with cuspidal automorphic representations under the usual finite-order determinant and central character conditions. | Liu would give transfers from any connected reductive group to a quasi-split connected reductive target along a suitable map of L-groups, matching at every good place. |
+| Global function fields, including 𝔽₅(t) | Drinfeld proved the classical correspondence for GL₂ and Laurent Lafforgue for arbitrary rank, matching irreducible Galois representations with cuspidal automorphic representations under the usual finite-order determinant and central character conditions. | Liu would realize semisimple parameters for quasi-split groups in every characteristic and transfer automorphic representations from any connected reductive source to a quasi-split target along an admissible map of L-groups. |
 
 [Vincent Lafforgue’s survey, pp. 1–2](https://arxiv.org/pdf/1803.03791#page=1) explains the earlier GLₙ result and [his own work on general reductive groups](https://arxiv.org/abs/1209.5352). He showed how to attach Galois parameters to the cuspidal automorphic spectrum over function fields. That direction starts with automorphic forms. **Reciprocity** also asks which arithmetic parameters arise. **Functoriality** asks how to move from automorphic forms on one group to automorphic forms on another.
 
 ### What is Liu proposing?
 
-According to the [community project’s reading of Theorems 1.1 and 2.1](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/docs/STATEMENT.md#L3-L21), start with an irreducible automorphic representation π of a connected reductive group G. Choose a connected reductive target H that is **quasi-split** (it has a Borel subgroup defined over the base field) and an admissible map of L-groups r from ᴸG to ᴸH. This map tells us how to transform the local symmetry data, called *Satake parameters*.
+**Reciprocity comes first in the argument.** [Theorem 1.3, p. 4](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=4) starts with a quasi-split connected reductive group H, meaning H has a Borel subgroup defined over the field. The input is a semisimple Langlands parameter for H, a continuous homomorphism from the field’s Weil group to a form of the L-group of H, subject to the conditions on [p. 2](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=2). The parameter predicts local eigenvalue data, called *Satake parameters*.
 
-> **The claim is that one global automorphic representation Π of H realizes all those local predictions simultaneously.** At every good place v, its Satake parameter is r applied to the parameter of π at v, up to conjugacy.
+Liu claims that **one irreducible automorphic representation of H realizes those predictions at every place where both H and the parameter are unramified**. Under a further condition on the symmetries of the parameter (its centralizer is finite modulo the invariant center), the representation can be chosen cuspidal. This would address the difficult reverse direction of the correspondence across all characteristics.
 
-A place is good when the groups and map are unramified there and π has a vector fixed by a hyperspecial subgroup, the standard local symmetry condition. The proposed conclusion covers **every** such place, with a common fixed vector for the corresponding target subgroups. It allows wild ramification elsewhere without prescribing the transfer at those other places.
+**Functoriality follows in three steps.** [Theorem 1.2, pp. 3–4](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=3) starts with an automorphic representation on a connected reductive group G. Here is the argument Liu gives on [p. 391](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=391).
+
+1. Attach an arithmetic parameter to the input representation, building on Vincent Lafforgue’s work.
+2. Carry the parameter across the prescribed map of L-groups from G to H.
+3. Apply the proposed reciprocity theorem to obtain an automorphic representation on H with the predicted local data.
+
+Only the target H must be quasi-split. The transfer must match at **every good place**, meaning both groups and the map are unramified and the input has a vector fixed by a hyperspecial subgroup. That is stronger than allowing an unspecified finite set of exceptions.
 
 **Try changing just the field.** Take the split exceptional group E₈. Its dual group is again of type E₈ and [acts on its own 248-dimensional Lie algebra](https://arxiv.org/pdf/1605.01721#page=6). That action gives a map to GL₂₄₈. Over 𝔽₅(t), Liu’s claim would turn the predicted local data of an E₈ automorphic representation into a single GL₂₄₈ automorphic representation. Over ℚ, the same map makes sense, but Liu’s field hypothesis fails. The ability to work with GL₂₄₈ over ℚ in `gln` does not construct the transfer **from E₈**. This is why the two announcements cannot simply be combined to cover all groups over both fields.
 
 ### What would still be missing?
 
 - **General functoriality over number fields.** The E₈ example illustrates the gap. Even over function fields, the stated theorem asks for a quasi-split target and specifies the match at good places. It leaves the precise behavior at ramified places to further results.
-- **A full classification for general groups.** Producing one lift does not tell us whether it is unique or cuspidal, which members of a packet occur globally, or their multiplicities. The [project’s account of Theorem 4.11](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/roadmap/theorems/04.json#L370-L374) also describes how certain Galois parameters would give rise to cusp forms for split classical groups. That would be progress in the reverse direction, still short of a general classification.
+- **A full classification for general groups.** [Liu explicitly limits both theorems on p. 4](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=4). They leave open uniqueness, multiplicity and the local representation at excluded places. One global match can exist even when several representations share the same unramified data. Determining which members of each packet occur and how often requires more information.
 - **Other formulations of Langlands.** Liu’s headline claim concerns arithmetic over function fields. [Geometric Langlands](https://arxiv.org/abs/2405.03599) asks for an equivalence of categories of geometric objects on a curve and has its own results. The two announcements also do not settle the separate p-adic and mod-p programs.
 
-**How reliable is the comparison?** Liu [said the announcement had no Lean proof](https://x.com/JihaoLiu1/status/2137495594252042602). The manuscript site blocked direct access during this review, so the detailed scope above follows the community project’s provisional reading. At [revision `5c54330`](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/README.md#L9-L21), its authors reported that the translation still needed human review. The [main Lean proof ends in `sorry`](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/Functoriality/Main.lean#L23-L36), a placeholder for an unfinished proof. [Andrew Sutherland’s checks](#what-has-been-verified) apply only to `gln`. The comparison assumes that each proof is correct and that the detailed statements capture the intended mathematics.
+**Bottom line.** If both results hold as intended, GLₙ would have broad reciprocity in both global settings, and function fields would also have a general existence theorem for quasi-split targets. A percentage would obscure the difference between proving existence and classifying every solution.
+
+## Independent assessments and open checks
+
+**As of December 29, 2026, I found no public independent verification of Liu’s complete proof.** The available assessments address scope and individual steps. The distinction matters because the revised paper changes the argument substantially.
+
+### What mathematicians said
+
+- **[Tony Feng](https://math.berkeley.edu/~fengt/) on Liu.** In a [December 28 reply to the announcement](https://x.com/tonylfeng/status/2137583860741537928), Feng argued that the central issue over function fields was reciprocity. He singled out nonsplit groups and exceptional groups in small characteristic as extensions of earlier work. [Liu credited Feng for improving the introduction](https://x.com/JihaoLiu1/status/2137840263242678572). Feng was discussing the first version, before the rewrite appeared.
+- **[Daniel Litt on the initial release](https://x.com/littmath/status/2137570156557619611).** Asked about the 2,596-page manuscript roughly six hours after release, Litt said it was too early to give a meaningful assessment. He offered no verdict on correctness.
+- **[Feng on the separate `gln` claim](https://x.com/tonylfeng/status/2137936944718025171).** In the [number-field discussion](https://x.com/plain_simon/status/2137843881341317124), Feng pointed out that the repository does not handle general groups and that modern Langlands reaches well beyond the original conjectures. His comment about missing general groups concerns `gln`, whereas his earlier reply to Liu concerned function fields.
+
+**How much was already claimed?** Liu identifies [Boyang Hu’s November preprint](https://hexagonmath.org/2611.00398) as the closest predecessor. Hu treats split groups, with characteristic restrictions for some exceptional types. For example, Hu’s stated bound for E₈ requires characteristic greater than 7. Liu’s claim includes characteristic 5 and requires the prescribed match at every good place. In the other direction, Hu specifies eigenvalues for a larger collection of operators called *excursion operators*. [Liu’s comparison on pp. 3–4](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=3) explains this trade-off. Hu’s preprint predates Liu’s announcement. It provides context for the novelty of the claim.
+
+### Two citations Liu flagged
+
+On December 29, after posting version 2, [Liu flagged possible problems with external citations in Propositions 15.2 and 25.2](https://x.com/JihaoLiu1/status/2137894294778421607). He expected the issues to be fixable. The post does not specify the exact defects or supply the repairs.
+
+| Passage in version 2 | Why it matters |
+|---|---|
+| [Proposition 15.2, p. 210](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=210) | Describes how Hecke operators act on a family of geometric objects. The construction of eigensheaves in §15 uses this compatibility. |
+| [Proposition 25.2, p. 382](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=382) | Turns a nonzero trace function from the geometric construction into a cusp form with the required arithmetic data. [Page 390](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=390) invokes it in the proof of Theorem 25.5. Theorem 25.6 then feeds into reciprocity and functoriality on [p. 391](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=391). |
+
+The citation questions warrant checking because later steps use these propositions. Liu’s warning alone does not establish a counterexample or show that either theorem is false.
+
+### What the machine checks cover
+
+- **Liu’s own review.** The [version 2 record](https://jihaoliu.org/abs/2612.0205v2/) marks human verification incomplete. In [liuxiv’s terminology](https://jihaoliu.org/liuxiv.html#verification), machine verification means internal AI checks and AI reviews. [Liu invited others to formalize the result](https://x.com/JihaoLiu1/status/2137495594252042602).
+- **The community Lean project.** At [revision `5c54330`](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/README.md#L3-L21) it targets **version 1**. The [main proof ends in `sorry`](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/Functoriality/Main.lean#L23-L36), Lean’s placeholder for an unfinished proof.
+- **A separate partial audit.** [T. J. Barton’s AI-assisted preprint](https://hexagonmath.org/2612.10710) maps dependencies and reports Lean checks of selected algebraic steps. Its [version 2 Lean code](https://github.com/ProjectDXAI/math/blob/186317ccf5448d7b520300f8b1dc4f208bc61ca1/lean_bundle/global_langlands_function_fields_audit/V2MonographDAGAndDispatch2506.lean#L191-L227) takes key mathematical inputs as hypotheses and checks how they combine. Those inputs still require proofs. A correct map of citations also leaves open whether each cited theorem applies.
+- **[Andrew Sutherland’s checks](#what-has-been-verified)** concern `constantterm/gln` alone. They provide no verification of Liu’s manuscript.
+
+This review compared the two main statements with the closing proofs and traced the passages above. It did not check the entire 396-page argument or rerun the partial formalizations.
 
 ---
 
