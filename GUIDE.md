@@ -6,7 +6,7 @@
 
 **3. What has `gln` contributed?** It has supplied a large, independently rechecked body of formal mathematics. The public comparison log identifies proofs for all 29 headline statements, including a direct reference to Mathlib’s ordinary Riemann hypothesis. The most ambitious claim is a two-way arithmetic correspondence for GLₙ over all number fields, together with broad functoriality. [The evidence](#what-has-been-verified) is strongest where the conclusion uses a standard definition directly. [The mathematical contributions](#what-the-repository-contributes) include results and definitions other researchers can already study and reuse.
 
-This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as of December 29, 2026. The entire guide, including the scope assessment and theorem index, is below. An [11-page PDF companion](Understanding-gln.pdf) is available for offline reading.
+This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as of December 29, 2026. The entire guide, including the scope assessment and theorem index, is below. An [12-page PDF companion](Understanding-gln.pdf) is available for offline reading.
 
 ## Starting sources
 
@@ -29,6 +29,7 @@ This independent guide examines [revision `9924a35`](https://github.com/constant
 - [What the repository contributes](#what-the-repository-contributes)
 - [Who wrote `gln` and where did Claude help?](#who-wrote-gln-and-where-did-claude-help)
 - [Andrew Sutherland’s independent checks and their limits](#what-has-been-verified)
+- [How do K-Theory and Tony Feng assess the two announcements?](#k-theory-and-tony-feng-on-how-much-is-solved)
 - [The videos and the X post](#the-videos-and-the-x-post)
 - [All 29 headline statements and their proofs](#all-29-headline-declarations)
 
@@ -147,6 +148,8 @@ Only the target H must be quasi-split. The transfer must match at **every good p
 - **[Tony Feng](https://math.berkeley.edu/~fengt/) on Liu.** In a [December 28 reply to the announcement](https://x.com/tonylfeng/status/2137583860741537928), Feng argued that the central issue over function fields was reciprocity. He singled out nonsplit groups and exceptional groups in small characteristic as extensions of earlier work. [Liu credited Feng for improving the introduction](https://x.com/JihaoLiu1/status/2137840263242678572). Feng was discussing the first version, before the rewrite appeared.
 - **[Daniel Litt on the initial release](https://x.com/littmath/status/2137570156557619611).** Asked about the 2,596-page manuscript roughly six hours after release, Litt said it was too early to give a meaningful assessment. He offered no verdict on correctness.
 - **[Feng on the separate `gln` claim](https://x.com/tonylfeng/status/2137936944718025171).** In the [number-field discussion](https://x.com/plain_simon/status/2137843881341317124), Feng pointed out that the repository does not handle general groups and that modern Langlands reaches well beyond the original conjectures. His comment about missing general groups concerns `gln`, whereas his earlier reply to Liu concerned function fields.
+
+[Compare Feng’s comments with K-Theory’s reading of both announcements.](#k-theory-and-tony-feng-on-how-much-is-solved)
 
 **How much was already claimed?** Liu identifies [Boyang Hu’s November preprint](https://hexagonmath.org/2611.00398) as the closest predecessor. Hu treats split groups, with characteristic restrictions for some exceptional types. For example, Hu’s stated bound for E₈ requires characteristic greater than 7. Liu’s claim includes characteristic 5 and requires the prescribed match at every good place. In the other direction, Hu specifies eigenvalues for a larger collection of operators called *excursion operators*. [Liu’s comparison on pp. 3–4](https://jihaoliu.org/pdf/2612.0205v2.pdf#page=3) explains this trade-off. Hu’s preprint predates Liu’s announcement. It provides context for the novelty of the claim.
 
@@ -345,6 +348,8 @@ These projects illustrate what the formal statements let others do. Their existe
 
 **Did Levent Alpöge publish `constantterm/gln`?** His involvement remains unconfirmed. There is strong evidence of shared source code with his earlier work. As of December 29, 2026, I found no public statement from Alpöge, the publisher or Anthropic identifying him as the author or operator of the account. The [README](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/README.md) says “anonymous.” The two public commits contain a [bulk release](https://github.com/constantterm/gln/commit/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474) and [the README](https://github.com/constantterm/gln/commit/9924a353b78b2920c20fdf585ae0e302d6206451). They give us no working history that assigns the proofs to particular people or models.
 
+The [livestream discussion](#why-k-theory-doubted-the-alpöge-attribution) explains why K-Theory doubted the attribution and what he said about Claude.
+
 ### What did Claude do?
 
 | Project or task | What the public record establishes |
@@ -454,12 +459,30 @@ The claim about “most” of modern mathematics comes from a comment he reads. 
 
 In [*All of Langlands (my area) falls in one day?!*](https://www.youtube.com/watch?v=_YBJSYuv_NQ), the opening discussion covers **two separate announcements**. At [0:34](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=34s) K-Theory distinguishes local fields, function fields and number fields. At [5:28](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=328s) the speaker distinguishes the verification status of the two projects. The [comparison above](#if-both-results-check-out) explains what Liu’s manuscript would add to the claims in `gln`.
 
-- **The main claims.** At [12:20](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=740s) K-Theory singles out reciprocity and functoriality. At [13:04](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=784s) the speaker opens [`Reciprocity`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity) and wonders how much of local Langlands is included. The [local correspondence statement](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8289-L8292) is a better guide to its scope than a folder name.
 - **Why the match matters.** At [21:10–22:50](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=1270s) K-Theory explains how counts of solutions modulo primes and Fourier coefficients can give the same L-function. The [worked example above](#one-curve-two-ways-to-count) lets you see the match at five primes.
-- **What remains to check.** At [30:18](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=1818s) the speaker hesitates to call the number-field result alone a majority of Langlands. At [34:00](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=2040s) the speaker explains why checking definitions is demanding when each one depends on many others. At [1:36:00](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=5760s) K-Theory points viewers to [Andrew Sutherland’s verification work](https://math.mit.edu/~drew/gln/).
+- **What remains to check.** At [11:05](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=665s) he treats successful Lean verification as strong evidence. At [29:30–30:17](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=1770s) he expects the formal statements to match the intended mathematics while acknowledging the need to check them. At [34:00](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=2040s) the speaker explains why checking definitions is demanding when each one depends on many others. At [1:36:00](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=5760s) K-Theory points viewers to [Andrew Sutherland’s verification work](https://math.mit.edu/~drew/gln/).
 - **What happens to existing research.** At [6:01](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=361s) and [1:42:45](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=6165s) K-Theory explains that some of the speaker’s own research already assumes the correspondence. Proving that assumption could strengthen those results while leaving the questions they study intact.
 
 The [transcript](https://youtubetotranscript.com/transcript?v=_YBJSYuv_NQ) contains errors in mathematical names and terminology. The timestamps link to the original recording. The discussion reflects an early reading of the release, and the [verification section](#what-has-been-verified) draws on Sutherland’s published logs.
+
+### K-Theory and Tony Feng on how much is solved
+
+**K-Theory treats the two announcements together as a breakthrough across the main settings of Langlands. Feng asks which groups each result actually covers.** The difference matters because a theorem can work over every number field and still cover only one family of groups.
+
+At [29:19–29:29](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=1759s), K-Theory lists global, local and function-field Langlands and says “it’s all been done.” A minute later, [at 30:30–30:49](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=1830s), he hesitates to call the number-field result alone a majority of Langlands. He counts the separate function-field announcement as solving that side too. Reading both remarks together explains the confidence of the title and the qualification he makes during the stream.
+
+| Question | K-Theory’s live reaction | Tony Feng’s assessment |
+|---|---|---|
+| What would `gln` settle over number fields? | He emphasizes [reciprocity and functoriality](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=740s). At [13:04](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=784s) he suspects the repository includes local Langlands, based on the [directory he opens](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity). | In [his reply about `gln`](https://x.com/tonylfeng/status/2137936944718025171), Feng says it leaves out general groups, so it falls short of the full functoriality principle. He adds that much of the modern program remains untouched. |
+| What would Liu add over function fields? | At [32:45](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=1965s) he recalls the earlier GLₙ result and asks how far it extended. He sees the new manuscript as covering the wider case. | In [his reply to Liu’s first version](https://x.com/tonylfeng/status/2137583860741537928), Feng identifies reciprocity as the key step from which functoriality follows. He emphasizes earlier work and singles out nonsplit groups and exceptional groups in small characteristic as important extensions. |
+
+**Where does that leave the headline?** Feng addressed the two announcements separately. In those replies he gave no combined percentage or verdict on both proofs. Even granting both claims, [the E₈ example](#what-is-liu-proposing) shows the gap. Liu’s transfer from E₈ to GL₂₄₈ would apply over a function field. The same transfer over the rationals still needs an argument. The [local statement in `gln`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8284-L8292) also concerns GLₙ. Those distinctions explain why the announcements could transform K-Theory’s field while leaving major parts of Langlands open.
+
+### Why K-Theory doubted the Alpöge attribution
+
+At [9:08–9:52](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=548s), K-Theory asks viewers for confirmation and reasons that Anthropic would welcome public credit. At [10:17–10:37](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=617s), he reads guesses from a discussion and responds, “I don’t buy it.” His objection rests on the evidence viewers had offered and his expectations about publicity. The [source comparison in this guide](#a-reproducible-comparison) supplies evidence of shared code that he did not evaluate in that exchange. It leaves the publisher’s identity open.
+
+**What about Claude?** At [2:01](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=121s) K-Theory names Astra and Opus. At [4:25–4:55](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=265s) he specifically associates them with the function-field manuscript and says he doubts that the number-field work used a private model. [Liu’s disclosure](https://jihaoliu.org/abs/2612.0205v2/) names GPT 6.3-Astra and Claude Opus 5.6. For `gln`, [Sutherland documents Claude Code’s use in verification](https://math.mit.edu/~drew/gln/). Which model, if any, generated the new Langlands proofs remains [unconfirmed](#what-did-claude-do).
 
 ### What the November 21 X post leaves out
 
