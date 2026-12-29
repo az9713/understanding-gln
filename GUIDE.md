@@ -8,11 +8,12 @@
 
 This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as of December 29, 2026. The entire guide, including the scope assessment and theorem index, is below. An [eight-page PDF companion](Understanding-gln.pdf) is available for offline reading.
 
-## Three starting sources
+## Starting sources
 
 1. **[Dr. Samuel Allen Alexander’s video on the first post-millennium problem](https://www.youtube.com/watch?v=V0d_8sPp4ZA)** introduces John Baez’s proposal and discusses the community reaction. The discussion below follows the video transcript.
-2. **[The anonymous Lean repository, constantterm/gln](https://github.com/constantterm/gln)** supplies the formal definitions, theorem statements, proposed proofs and verification configuration.
-3. **[@singularity_bly’s X post about prime gaps](https://x.com/singularity_bly/status/2124291463101981164)** concerns a separate result. Its linked paper illustrates why the hypotheses in a Lean theorem matter.
+2. **[K-Theory’s *All of Langlands (my area) falls in one day?!*](https://www.youtube.com/watch?v=_YBJSYuv_NQ)** discusses local and global Langlands, illustrates reciprocity and asks how to check the definitions in Lean. A [timestamped transcript](https://youtubetotranscript.com/transcript?v=_YBJSYuv_NQ) is available.
+3. **[The anonymous Lean repository, constantterm/gln](https://github.com/constantterm/gln)** supplies the formal definitions, theorem statements, proposed proofs and verification configuration.
+4. **[@singularity_bly’s X post about prime gaps](https://x.com/singularity_bly/status/2124291463101981164)** concerns a separate result. Its linked paper illustrates why the hypotheses in a Lean theorem matter.
 
 ## Reading guide
 
@@ -24,7 +25,7 @@ This independent guide examines [revision `9924a35`](https://github.com/constant
 - [The mathematical claims](#what-the-code-claims-to-prove)
 - [What the repository contributes](#what-the-repository-contributes)
 - [Andrew Sutherland’s independent checks and their limits](#what-has-been-verified)
-- [The video and the X post](#the-video-and-the-x-post)
+- [The videos and the X post](#the-videos-and-the-x-post)
 - [All 29 headline statements and their proofs](#all-29-headline-declarations)
 
 ## The main idea
@@ -308,9 +309,11 @@ For Baez’s proposal, the code uses projectors to isolate pieces of cohomology,
 
 ---
 
-## The video and the X post
+<a id="the-video-and-the-x-post"></a>
 
-The video reports on gln. The X post concerns a different Lean project, published more than a month earlier.
+## The videos and the X post
+
+Both videos discuss `gln`. The X post concerns a different Lean project, published more than a month earlier.
 
 ### What Alexander says in the video
 
@@ -319,6 +322,17 @@ The following timestamps refer to the transcript. At [1:48–2:03](https://www.y
 The claim about “most” of modern mathematics comes from a comment he reads. Alexander pushes back. The repository identifies its author as anonymous. Neither the transcript nor the repository establishes a specific person, AI model or budget.
 
 **Baez’s own response matters.** On December 29 he wrote that the release begins the process he wants. His proposed standard includes accessible refereed papers, expert understanding and acceptance, and clear exposition. This is his candidate problem, separate from Clay’s official Millennium Prizes.
+
+### What K-Theory means by “all of Langlands”
+
+In [*All of Langlands (my area) falls in one day?!*](https://www.youtube.com/watch?v=_YBJSYuv_NQ), the opening discussion covers **two separate announcements**. At [0:34](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=34s) K-Theory distinguishes local fields, function fields and number fields. At [5:28](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=328s) the speaker describes a separate function-field manuscript. Only the number-field Lean project is the subject of this guide. Counting both announcements as results of `gln` would overstate its scope.
+
+- **The main claims.** At [12:20](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=740s) K-Theory singles out reciprocity and functoriality. At [13:04](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=784s) the speaker opens [`Reciprocity`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity) and wonders how much of local Langlands is included. The [local correspondence statement](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8289-L8292) is a better guide to its scope than a folder name.
+- **Why the match matters.** At [21:10–22:50](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=1270s) K-Theory explains how counts of solutions modulo primes and Fourier coefficients can give the same L-function. The [worked example above](#one-curve-two-ways-to-count) lets you see the match at five primes.
+- **What remains to check.** At [30:18](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=1818s) the speaker hesitates to call the number-field result alone a majority of Langlands. At [34:00](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=2040s) the speaker explains why checking definitions is demanding when each one depends on many others. At [1:36:00](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=5760s) K-Theory points viewers to [Andrew Sutherland’s verification work](https://math.mit.edu/~drew/gln/).
+- **What happens to existing research.** At [6:01](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=361s) and [1:42:45](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=6165s) K-Theory explains that some of the speaker’s own research already assumes the correspondence. Proving that assumption could strengthen those results while leaving the questions they study intact.
+
+The [transcript](https://youtubetotranscript.com/transcript?v=_YBJSYuv_NQ) contains errors in mathematical names and terminology. The timestamps link to the original recording. The discussion reflects an early reading of the release, and the [verification section](#what-has-been-verified) draws on Sutherland’s published logs.
 
 ### What the November 21 X post leaves out
 
@@ -336,7 +350,8 @@ The post’s opening reference to RH predates gln. Clay’s December 23 update d
 
 **Sources and further reading**
 
-- [YouTube video](https://www.youtube.com/watch?v=V0d_8sPp4ZA)
+- [K-Theory’s video](https://www.youtube.com/watch?v=_YBJSYuv_NQ) and [transcript](https://youtubetotranscript.com/transcript?v=_YBJSYuv_NQ)
+- [Samuel Allen Alexander’s video](https://www.youtube.com/watch?v=V0d_8sPp4ZA)
 - [Baez’s December 29 reply](https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/#comment-228530)
 - [Clay update](https://www.claymath.org/news/millennium-prize-problems-update-2/)
 - [Original X post](https://x.com/singularity_bly/status/2124291463101981164)
