@@ -6,7 +6,7 @@
 
 **3. What has `gln` contributed?** It has supplied a large, independently rechecked body of formal mathematics. The public comparison log identifies proofs for all 29 headline statements, including a direct reference to Mathlib’s ordinary Riemann hypothesis. The most ambitious claim is a two-way arithmetic correspondence for GLₙ over all number fields, together with broad functoriality. [The evidence](#what-has-been-verified) is strongest where the conclusion uses a standard definition directly. [The mathematical contributions](#what-the-repository-contributes) include results and definitions other researchers can already study and reuse.
 
-This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as of December 29, 2026. The entire guide, including the scope assessment and theorem index, is below. A [ten-page PDF companion](Understanding-gln.pdf) is available for offline reading.
+This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as of December 29, 2026. The entire guide, including the scope assessment and theorem index, is below. An [11-page PDF companion](Understanding-gln.pdf) is available for offline reading.
 
 ## Starting sources
 
@@ -27,6 +27,7 @@ This independent guide examines [revision `9924a35`](https://github.com/constant
 - [Tour of the Lean repository](#how-to-read-the-repository)
 - [The mathematical claims](#what-the-code-claims-to-prove)
 - [What the repository contributes](#what-the-repository-contributes)
+- [Who wrote `gln` and where did Claude help?](#who-wrote-gln-and-where-did-claude-help)
 - [Andrew Sutherland’s independent checks and their limits](#what-has-been-verified)
 - [The videos and the X post](#the-videos-and-the-x-post)
 - [All 29 headline statements and their proofs](#all-29-headline-declarations)
@@ -337,6 +338,50 @@ A useful next check for any specific claim is to derive a familiar formulation f
 - The [Gaussian core extraction](https://github.com/ghgit/gln-gaussian-core) isolates definitions and dependencies for smaller builds. This makes one portion of the proposed proof more accessible for review.
 
 These projects illustrate what the formal statements let others do. Their existence alone cannot establish that every classical conjecture has been proved.
+
+---
+
+## Who wrote gln and where did Claude help?
+
+**Did Levent Alpöge publish `constantterm/gln`?** His involvement remains unconfirmed. There is strong evidence of shared source code with his earlier work. As of December 29, 2026, I found no public statement from Alpöge, the publisher or Anthropic identifying him as the author or operator of the account. The [README](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/README.md) says “anonymous.” The two public commits contain a [bulk release](https://github.com/constantterm/gln/commit/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474) and [the README](https://github.com/constantterm/gln/commit/9924a353b78b2920c20fdf585ae0e302d6206451). They give us no working history that assigns the proofs to particular people or models.
+
+### What did Claude do?
+
+| Project or task | What the public record establishes |
+|---|---|
+| Earlier Riemann hypothesis proof | [Andrew Sutherland’s slide 9](https://math.mit.edu/~drew/RHextended.pdf#page=9) credits Claude with writing the 17.4-million-line Lean proof with Alpöge at Anthropic. The slide discusses the [November release](https://math.mit.edu/~drew/grh/). |
+| Earlier abc and Zilber–Pink results | On [December 7](https://x.com/__alpoge__/status/2130080183470411888), Alpöge said he and an unnamed colleague had relied heavily on Claude. [His December 18 account](https://x.com/__alpoge__/status/2134034224642773475) describes their mathematical decisions and the difficulty of preparing the Lean code for release. |
+| Generating the new Langlands proofs in `gln` | **Unconfirmed.** The release supplies no model attribution for those proofs. It leaves unanswered who devised the arguments, wrote the Lean code or repaired failed proofs. |
+| Checking `gln` independently | [Sutherland’s verification report](https://math.mit.edu/~drew/gln/) says “The checks were run with Claude Code.” That identifies the tool used to run the checks. Lean’s kernel and the other proof checkers judged the submitted proof terms. |
+
+For comparison, [Jihao Liu’s version 2 disclosure](https://jihaoliu.org/abs/2612.0205v2/) explicitly lists Claude Code and names both Opus 5.6 and GPT 6.3-Astra as base models. It lists Opus 5.6 for writing. That disclosure applies to Liu’s separate function-field project.
+
+### Why people suspect a connection
+
+A [comment in `gln`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/AbcAndZeta/Model/Adelic/Defs.lean#L10) mentions “Alpöge–Anonymous–Claude” beside a definition of an adelic model. The comment refers to an earlier mathematical framework. It makes no claim about who wrote the surrounding library.
+
+[Jack McCarthy](https://x.com/Jack______M/status/2137945436203938249) reported roughly 4,400 matching files after renaming and inferred that Alpöge was likely involved. A separate [AI-assisted line comparison](https://github.com/leenathomas01/gln-proof-forensics/blob/2197738d7377afa1798d3891383e9978c20e5431/reports/overlap-renameproof.txt#L1-L17) found much more overlap in `AbcConjecture` and `ZilberPink` than in `Reciprocity` and `Functoriality`. Its [method](https://github.com/leenathomas01/gln-proof-forensics/blob/2197738d7377afa1798d3891383e9978c20e5431/docs/methodology.md#L9-L13) measures selected long lines after masking names. Neither count measures the fraction of proofs generated by Claude.
+
+### A reproducible comparison
+
+I compared four directories from [`gln` at `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) with all 14 [original archives published by Sutherland](https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/d4095ece07abc1a29b3b774a14932f72dc158b13/original). All archives matched the [published checksums](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/original/tarballs.sha256). The first two directories concern subjects in Alpöge’s December 7 announcement. The last two bear directly on the Langlands claims.
+
+| Directory | Eligible files | Matching file bodies |
+|---|---:|---:|
+| `AbcConjecture` | 4,695 | 3,208 |
+| `ZilberPink` | 865 | 707 |
+| `Reciprocity` | 4,626 | 0 |
+| `Functoriality` | 5,754 | 0 |
+
+**All 3,915 matches in this test came from the first two directories.** None of the 10,380 eligible files in the two Langlands directories matched under this rule. This test uses its own cutoff and matching rule, so the count cannot be compared directly with McCarthy’s estimate.
+
+The [comparison script](compare_sources.py) removes import lines and trims outer whitespace. It keeps bodies with at least 30 lines and numbers word-like tokens by first appearance within each file. Repeated words must repeat in the same positions. The entire resulting text must match, including internal line breaks, indentation and punctuation. This is a text test. It can match boilerplate and miss edited copies. It does not compare the meaning of Lean proofs or follow imports.
+
+**Check one pair by eye.** Compare [the earlier `M87292.lean`](https://github.com/Deicyde/alpoge-dec14/blob/0cb509cce46cf3c52b5514417d83a031936988ce/Arithmetic/project-zilber-pink/src/P/M87292.lean) with [`Numerator.lean` in `gln`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ZilberPink/AbelianType/PoincareSeries/Numerator.lean). Both files have 138 lines. On line 9 the structure called `v037641` in the earlier file is called `Num` in `gln`. The fields, formulas and line breaks agree. I checked that the linked mirror of the earlier file is byte-for-byte identical to the copy in archive 14.
+
+To repeat the check, run `python3 compare_sources.py /path/to/gln /path/to/original` with a Git checkout containing the revision above and the directory holding the 14 archives and their checksum file.
+
+**What can we infer?** The overlap strongly supports shared source material. The original team could have continued its own work, or another team could have built on the [earlier public release](https://math.mit.edu/~drew/alpoge-anon-claude/). Both explanations fit the matches. A lack of whole-file matches also cannot rule out common authorship. Attributing the new proofs to Alpöge or to a specific Claude model would require additional evidence, such as an author statement or development records tied to this release.
 
 ---
 

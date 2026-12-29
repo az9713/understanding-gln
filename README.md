@@ -2,7 +2,7 @@
 
 How much of the Langlands program would the claims in `constantterm/gln` settle? This guide walks through an example, examines Andrew Sutherland’s independent checks, and [compares the number-field claims with Jihao Liu’s function-field announcement](GUIDE.md#if-both-results-check-out).
 
-**[Read the full guide](GUIDE.md)** · [Independent assessments](GUIDE.md#independent-assessments-and-open-checks) · [Download the ten-page PDF](Understanding-gln.pdf)
+**[Read the full guide](GUIDE.md)** · [Alpöge and Claude](GUIDE.md#who-wrote-gln-and-where-did-claude-help) · [Independent assessments](GUIDE.md#independent-assessments-and-open-checks) · [Download the 11-page PDF](Understanding-gln.pdf)
 
 ## Starting sources
 
