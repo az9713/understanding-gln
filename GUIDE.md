@@ -1,12 +1,12 @@
 # Understanding GLₙ and the Langlands program
 
-**1. Have we achieved a grand unification of mathematics?** No. There is no accepted mathematical test for that phrase. Even if every claim in `gln` has its intended meaning, the result would unify major parts of number theory, representation theory and geometry. Mathematics has many questions outside that correspondence.
+**1. Have we achieved a grand unification of mathematics?** No. Even if both `gln` and Jihao Liu’s function-field announcement check out, they would settle major parts of arithmetic Langlands while leaving other parts open. The program itself connects number theory, representation theory and geometry. It has no criterion for unifying all of mathematics.
 
-**2. What is missing?** Within Langlands, the central remaining issue is how to pass from general linear groups to arbitrary reductive groups. For these groups, one parameter can describe several representations. A general theory needs to say which ones occur, how often, and how they transfer between groups. [The scope assessment](#scope-of-the-langlands-claims) explains why working in every matrix dimension still leaves this problem.
+**2. What is missing?** [The central claims of `gln`](#scope-of-the-langlands-claims) concern GLₙ over number fields. [Liu’s proposed transfer theorem](#if-both-results-check-out) reaches many more groups over function fields. Neither supplies general transfers between reductive groups over the rational numbers. Even where a transfer exists, identifying every representation that occurs and how often it occurs is a separate problem.
 
 **3. What has `gln` contributed?** It has supplied a large, independently rechecked body of formal mathematics. The public comparison log identifies proofs for all 29 headline statements, including a direct reference to Mathlib’s ordinary Riemann hypothesis. The most ambitious claim is a two-way arithmetic correspondence for GLₙ over all number fields, together with broad functoriality. [The evidence](#what-has-been-verified) is strongest where the conclusion uses a standard definition directly. [The mathematical contributions](#what-the-repository-contributes) include results and definitions other researchers can already study and reuse.
 
-This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as of December 29, 2026. The entire guide, including the scope assessment and theorem index, is below. An [eight-page PDF companion](Understanding-gln.pdf) is available for offline reading.
+This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as of December 29, 2026. The entire guide, including the scope assessment and theorem index, is below. A [nine-page PDF companion](Understanding-gln.pdf) is available for offline reading.
 
 ## Starting sources
 
@@ -14,11 +14,13 @@ This independent guide examines [revision `9924a35`](https://github.com/constant
 2. **[K-Theory’s *All of Langlands (my area) falls in one day?!*](https://www.youtube.com/watch?v=_YBJSYuv_NQ)** discusses local and global Langlands, illustrates reciprocity and asks how to check the definitions in Lean. A [timestamped transcript](https://youtubetotranscript.com/transcript?v=_YBJSYuv_NQ) is available.
 3. **[The anonymous Lean repository, constantterm/gln](https://github.com/constantterm/gln)** supplies the formal definitions, theorem statements, proposed proofs and verification configuration.
 4. **[@singularity_bly’s X post about prime gaps](https://x.com/singularity_bly/status/2124291463101981164)** concerns a separate result. Its linked paper illustrates why the hypotheses in a Lean theorem matter.
+5. **[Jihao Liu’s December 28 announcement](https://x.com/JihaoLiu1/status/2137474081494581634)** links to [*Global Langlands functoriality over function fields*](https://jihaoliu.org/abs/2612.0205/), the likely second result in K-Theory’s video.
 
 ## Reading guide
 
 - [What does GLₙ unify?](#the-main-idea)
-- [How much of Langlands would this solve?](#scope-of-the-langlands-claims)
+- [What would `gln` alone settle?](#scope-of-the-langlands-claims)
+- [What would Liu’s announcement add if both results check out?](#if-both-results-check-out)
 - [A worked example you can check by hand](#one-curve-two-ways-to-count)
 - [How reciprocity and the grand Riemann hypothesis fit together](#why-the-two-conjectures-fit)
 - [Tour of the Lean repository](#how-to-read-the-repository)
@@ -75,7 +77,7 @@ Here “checks out” means both that the formal proofs are valid and that exper
 
 **A concrete example of functoriality.** Suppose a GL₂ form has local eigenvalues α and β at a good prime. Its symmetric square has three eigenvalues, α², αβ and β². Writing those numbers down at each prime is straightforward. Proving that one global GL₃ automorphic object realizes all those predictions is the hard part. This particular lift was already known. The generality of the proposed result is that one can perform the corresponding construction for arbitrary algebraic representations across ranks.
 
-### What would still be missing?
+### What would gln alone leave open?
 
 1. **Transfers for general reductive groups.** Symplectic, orthogonal, unitary and exceptional groups such as E₈ carry extra structure. Full functoriality asks about maps between the corresponding *L-groups*, which encode their dual symmetries and Galois actions. The project goes beyond GLₙ in specific ways. It gives [Arthur-type restrictions on spectral parameters](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37469-L37478) and [temperedness under genericity and Iwahori fixed-vector hypotheses](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L37563-L37571) for split groups. These constraints leave open the general construction and classification of transfers.
 2. **Packets and multiplicities.** For GLₙ a local parameter essentially picks out one representation. For other groups a parameter can pick out a family, called a packet. One must identify its members, determine which combinations across places occur globally and count how often they occur. Important cases are known separately. The GLₙ result alone does not supply a general answer.
@@ -86,6 +88,43 @@ Here “checks out” means both that the formal proofs are valid and that exper
 A symplectic group consists of matrices preserving a particular alternating form. If you forget the form, the matrices are still invertible. Going back is harder. Given an automorphic representation of a general linear group, you need a criterion for when it comes from the smaller group, a construction that realizes it there, and a way to distinguish all possible sources. This reverse step is called **descent**. It explains why solving GLₙ would give mathematicians powerful tools for other groups while leaving substantial problems to solve.
 
 The grand Riemann hypothesis would be a further analytic achievement. It controls zeros of L-functions. It does not fill in the missing packets or transfers. Likewise, the separate result on prime gaps discussed below does not follow just from this correspondence.
+
+---
+
+## If both results check out
+
+**The two results would settle much of global arithmetic Langlands for GLₙ and a major part of functoriality for other groups over function fields.** The function-field GLₙ correspondence was already known in its classical formulation. Liu’s proposed advance is the reach of the transfers. There is no meaningful percentage for that combination of results.
+
+The best match for the manuscript [K-Theory shows at 2:55](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=175s) is Jihao Liu’s [*Global Langlands functoriality over function fields*](https://jihaoliu.org/abs/2612.0205/). The [December 28 announcement](https://x.com/JihaoLiu1/status/2137474081494581634) came a day before the video. The speaker describes roughly 2,500 pages and separate arguments for exceptional groups. The [community project](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/README.md) identifies a 2,596-page first version and traces those cases.
+
+### What changes over each field?
+
+A **number field** is the rational numbers ℚ or a finite extension. A **global function field** is the field of rational functions on a curve over a finite field. In 𝔽₅(t), the field of rational functions with coefficients taken modulo 5, the analogues of primes are irreducible polynomials in t, together with a place at infinity. For example, t² + 2 plays the role of a prime because it has no root modulo 5 and so cannot factor into linear terms.
+
+| Setting | GLₙ in all ranks | Beyond GLₙ |
+|---|---|---|
+| Number fields, including ℚ | `gln` would give two-way reciprocity for the geometric and algebraic objects described [above](#scope-of-the-langlands-claims), plus transfers across ranks. | `gln` gives some constraints on split groups. General transfers between reductive groups over number fields would still need further work. |
+| Global function fields, including 𝔽₅(t) | Drinfeld proved the classical correspondence for GL₂ and Laurent Lafforgue for arbitrary rank, matching irreducible Galois representations with cuspidal automorphic representations under the usual finite-order determinant and central character conditions. | Liu would give transfers from any connected reductive group to a quasi-split connected reductive target along a suitable map of L-groups, matching at every good place. |
+
+[Vincent Lafforgue’s survey, pp. 1–2](https://arxiv.org/pdf/1803.03791#page=1) explains the earlier GLₙ result and [his own work on general reductive groups](https://arxiv.org/abs/1209.5352). He showed how to attach Galois parameters to the cuspidal automorphic spectrum over function fields. That direction starts with automorphic forms. **Reciprocity** also asks which arithmetic parameters arise. **Functoriality** asks how to move from automorphic forms on one group to automorphic forms on another.
+
+### What is Liu proposing?
+
+According to the [community project’s reading of Theorems 1.1 and 2.1](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/docs/STATEMENT.md#L3-L21), start with an irreducible automorphic representation π of a connected reductive group G. Choose a connected reductive target H that is **quasi-split** (it has a Borel subgroup defined over the base field) and an admissible map of L-groups r from ᴸG to ᴸH. This map tells us how to transform the local symmetry data, called *Satake parameters*.
+
+> **The claim is that one global automorphic representation Π of H realizes all those local predictions simultaneously.** At every good place v, its Satake parameter is r applied to the parameter of π at v, up to conjugacy.
+
+A place is good when the groups and map are unramified there and π has a vector fixed by a hyperspecial subgroup, the standard local symmetry condition. The proposed conclusion covers **every** such place, with a common fixed vector for the corresponding target subgroups. It allows wild ramification elsewhere without prescribing the transfer at those other places.
+
+**Try changing just the field.** Take the split exceptional group E₈. Its dual group is again of type E₈ and [acts on its own 248-dimensional Lie algebra](https://arxiv.org/pdf/1605.01721#page=6). That action gives a map to GL₂₄₈. Over 𝔽₅(t), Liu’s claim would turn the predicted local data of an E₈ automorphic representation into a single GL₂₄₈ automorphic representation. Over ℚ, the same map makes sense, but Liu’s field hypothesis fails. The ability to work with GL₂₄₈ over ℚ in `gln` does not construct the transfer **from E₈**. This is why the two announcements cannot simply be combined to cover all groups over both fields.
+
+### What would still be missing?
+
+- **General functoriality over number fields.** The E₈ example illustrates the gap. Even over function fields, the stated theorem asks for a quasi-split target and specifies the match at good places. It leaves the precise behavior at ramified places to further results.
+- **A full classification for general groups.** Producing one lift does not tell us whether it is unique or cuspidal, which members of a packet occur globally, or their multiplicities. The [project’s account of Theorem 4.11](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/roadmap/theorems/04.json#L370-L374) also describes how certain Galois parameters would give rise to cusp forms for split classical groups. That would be progress in the reverse direction, still short of a general classification.
+- **Other formulations of Langlands.** Liu’s headline claim concerns arithmetic over function fields. [Geometric Langlands](https://arxiv.org/abs/2405.03599) asks for an equivalence of categories of geometric objects on a curve and has its own results. The two announcements also do not settle the separate p-adic and mod-p programs.
+
+**How reliable is the comparison?** Liu [said the announcement had no Lean proof](https://x.com/JihaoLiu1/status/2137495594252042602). The manuscript site blocked direct access during this review, so the detailed scope above follows the community project’s provisional reading. At [revision `5c54330`](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/README.md#L9-L21), its authors reported that the translation still needed human review. The [main Lean proof ends in `sorry`](https://github.com/Deicyde/Langlands/blob/5c54330916602eecde2fa325ef16cfac3ec98c66/Functoriality/Main.lean#L23-L36), a placeholder for an unfinished proof. [Andrew Sutherland’s checks](#what-has-been-verified) apply only to `gln`. The comparison assumes that each proof is correct and that the detailed statements capture the intended mathematics.
 
 ---
 
@@ -325,7 +364,7 @@ The claim about “most” of modern mathematics comes from a comment he reads. 
 
 ### What K-Theory means by “all of Langlands”
 
-In [*All of Langlands (my area) falls in one day?!*](https://www.youtube.com/watch?v=_YBJSYuv_NQ), the opening discussion covers **two separate announcements**. At [0:34](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=34s) K-Theory distinguishes local fields, function fields and number fields. At [5:28](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=328s) the speaker describes a separate function-field manuscript. Only the number-field Lean project is the subject of this guide. Counting both announcements as results of `gln` would overstate its scope.
+In [*All of Langlands (my area) falls in one day?!*](https://www.youtube.com/watch?v=_YBJSYuv_NQ), the opening discussion covers **two separate announcements**. At [0:34](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=34s) K-Theory distinguishes local fields, function fields and number fields. At [5:28](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=328s) the speaker distinguishes the verification status of the two projects. The [comparison above](#if-both-results-check-out) explains what Liu’s manuscript would add to the claims in `gln`.
 
 - **The main claims.** At [12:20](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=740s) K-Theory singles out reciprocity and functoriality. At [13:04](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=784s) the speaker opens [`Reciprocity`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity) and wonders how much of local Langlands is included. The [local correspondence statement](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L8289-L8292) is a better guide to its scope than a folder name.
 - **Why the match matters.** At [21:10–22:50](https://www.youtube.com/watch?v=_YBJSYuv_NQ&t=1270s) K-Theory explains how counts of solutions modulo primes and Fourier coefficients can give the same L-function. The [worked example above](#one-curve-two-ways-to-count) lets you see the match at five primes.
