@@ -6,7 +6,7 @@
 
 **3. What has `gln` contributed?** It has supplied a large, independently rechecked body of formal mathematics. The public comparison log identifies proofs for all 29 headline statements, including a direct reference to Mathlib’s ordinary Riemann hypothesis. The most ambitious claim is a two-way arithmetic correspondence for GLₙ over all number fields, together with broad functoriality. [The evidence](#what-has-been-verified) is strongest where the conclusion uses a standard definition directly. [The mathematical contributions](#what-the-repository-contributes) include results and definitions other researchers can already study and reuse.
 
-This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as of December 29, 2026. The entire guide, including the scope assessment and theorem index, is below. An [12-page PDF companion](Understanding-gln.pdf) is available for offline reading.
+This independent guide examines [revision `9924a35`](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) as released in December 2026. The entire guide, including the scope assessment and theorem index, is below. An [12-page PDF companion](Understanding-gln.pdf) is available for offline reading.
 
 ## Starting sources
 
@@ -29,6 +29,7 @@ This independent guide examines [revision `9924a35`](https://github.com/constant
 - [What the repository contributes](#what-the-repository-contributes)
 - [Who wrote `gln` and where did Claude help?](#who-wrote-gln-and-where-did-claude-help)
 - [Andrew Sutherland’s independent checks and their limits](#what-has-been-verified)
+- [Public reviews of the Langlands definitions](#has-a-specialist-checked-the-langlands-definitions)
 - [How do K-Theory and Tony Feng assess the two announcements?](#k-theory-and-tony-feng-on-how-much-is-solved)
 - [The videos and the X post](#the-videos-and-the-x-post)
 - [All 29 headline statements and their proofs](#all-29-headline-declarations)
@@ -392,6 +393,8 @@ To repeat the check, run `python3 compare_sources.py /path/to/gln /path/to/origi
 
 ## What has been verified?
 
+**Status checked December 30, 2026 at 02:14 UTC.** Sutherland’s public verification record still lists one run in progress. The last posted update is December 29 at 15:31 UTC, and the machine timeline shows no later exit for the Lean comparator. The con-leche comparison and multiple kernel checks had already passed. I found no public, comprehensive review by a Langlands specialist establishing that the core definitions and theorem statements recover classical GLₙ reciprocity and functoriality. There are narrower independent checks, described below. [MIT report](https://math.mit.edu/~drew/gln/) · [Machine timeline](https://math.mit.edu/~drew/gln/record/check-gln/timeline.txt)
+
 Lean checks a precise logical statement. The second question is whether that statement captures the mathematics a reader has in mind. Here the strength of the evidence varies by claim.
 
 ### What Andrew V. Sutherland did
@@ -419,6 +422,22 @@ The first build encountered errors. The [published patch](https://math.mit.edu/~
 The [con-leche log](https://math.mit.edu/~drew/gln/record/check-gln/Results-con-leche-compare/log) records **2,314,919 accepted solution declarations** including dependencies and **516 challenge placeholders justified by the solution**. Its 29 `Results.*` entries match the entire headline index. At 15:27:26 UTC, the [Lean paranoid log](https://math.mit.edu/~drew/gln/record/check-gln/Results-lean-paranoid/log) recorded “Lean default kernel accepts the solution”. The [timeline](https://math.mit.edu/~drew/gln/record/check-gln/timeline.txt) records the exit codes.
 
 The five passes test different aspects of the same material. They are not a measure of the percentage proved. The two con-ron runs exceeded the checker’s capacity on the 99.7 GB export. Sutherland reported no rejections. His snapshot still listed the dedicated comparator as running. That check includes enforcement of the author’s permitted axiom list, `propext`, `Classical.choice` and `Quot.sound`. See the [live report](https://math.mit.edu/~drew/gln/) for subsequent changes.
+
+### Has a specialist checked the Langlands definitions?
+
+The public record distinguishes expert reactions about scope from technical comparisons of particular definitions.
+
+| Source | What it establishes |
+|---|---|
+| **Chris Birkbeck**, reporting on Lean Zulip | He flagged the release and Sutherland’s work. He explicitly described his initial summary and the proposed reading of the shtuka definitions as a quick pass by Astra and urged caution. [Zulip message as reproduced by John Baez](https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/#comment-228529) |
+| **Tony Feng**, commenting on scope | He points out that the claims concern general linear groups and leave general functoriality open. His public reply addresses the scope of the announcement. It records no line-by-line review of the definitions. [Feng’s reply](https://x.com/tonylfeng/status/2137936944718025171) |
+| **Deicyde’s independent Lean audit**, pinned at `74783ae` | The project compares parts of `gln` with a separately specified symmetric-power target over ℚ. It derives a version for inputs realized in its model of a `gln` cuspidal representation, conditional on two `gln` claims. The broader target still requires an input-recognition hypothesis for certain noncuspidal subquotients. [Comparison and open step](https://github.com/Deicyde/gln-langlands-audit/blob/74783ae3f8af3e4bf04c5a65014ffc94056f6c20/REAL.md#what-remains) |
+
+One concrete result of the audit is a normalization counterexample to a **contributor’s separate symmetric-power draft** in a fork of Formal Conjectures. That result led to a corrected comparison target. The public report locates the discrepancy in that draft, so it gives no counterexample to the upstream `gln` theorem. [Counterexample and corrected target](https://github.com/Deicyde/gln-langlands-audit/blob/74783ae3f8af3e4bf04c5a65014ffc94056f6c20/COUNTEREXAMPLE.md) · [Report to Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/pull/5629#issuecomment-8194783839)
+
+A community issue also flags a specific question about the `IsExact.summands` clause. Its Galois summands are typed as group homomorphisms, and the clause has no explicit continuity condition. I checked that wording in the source. Whether continuity follows from the other requirements or a separate theorem remains to be established for this reading. [Community issue](https://github.com/constantterm/gln/issues/118) · [Pinned declaration](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L19515-L19517)
+
+These checks give specific comparisons that others can examine. A full assessment still needs an account of how the formal Galois representations, automorphic input and output objects, and local matching conditions correspond to their classical counterparts. The sources reviewed here are public, so private reviews may exist.
 
 ### How to trace the ordinary RH proof
 
